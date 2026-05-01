@@ -4,161 +4,118 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support — BillCreate</title>
-  <meta name="description" content="Get help with BillCreate — FAQ and contact." />
+  <meta name="description" content="Get help with BillCreate. FAQ and contact." />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../shared.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #0F172A; background: #fff; }
-    a { color: #1A56DB; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    .container { max-width: 720px; margin: 0 auto; padding: 64px 48px 96px; }
+    h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 800; letter-spacing: -1.5px; margin-bottom: 16px; line-height: 1.05; }
+    .lead { font-size: 17px; color: var(--text-mid); line-height: 1.75; margin-bottom: 40px; padding-bottom: 36px; border-bottom: 1px solid var(--border); }
 
-    .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid #E2E8F0; }
-    .nav-logo { font-size: 22px; font-weight: 800; color: #1A56DB; letter-spacing: -0.5px; }
-    .nav-links { display: flex; gap: 32px; font-size: 14px; }
-    .nav-links a { color: #64748B; }
-    .nav-links a:hover { color: #1A56DB; text-decoration: none; }
+    .contact-card {
+      background: var(--orange-light); border: 1.5px solid #FCD9A0;
+      border-radius: var(--radius-xl); padding: 32px 36px;
+      margin-bottom: 56px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+    }
+    .contact-card h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .contact-card p { font-size: 14px; color: var(--text-mid); }
 
-    .container { max-width: 720px; margin: 0 auto; padding: 60px 24px 80px; }
-    h1 { font-size: 40px; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
-    .lead { font-size: 17px; color: #64748B; line-height: 1.7; margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid #E2E8F0; }
+    h2.section { font-size: 22px; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.4px; }
 
-    .contact-card { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 16px; padding: 32px; margin-bottom: 56px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-    .contact-card h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-    .contact-card p { font-size: 14px; color: #334155; }
-    .contact-btn { background: #1A56DB; color: #fff; font-size: 15px; font-weight: 700; padding: 12px 24px; border-radius: 10px; white-space: nowrap; }
-    .contact-btn:hover { background: #1447b8; text-decoration: none; }
-
-    h2.section { font-size: 24px; font-weight: 800; margin-bottom: 24px; }
-
-    .faq { border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
-    .faq-q { font-size: 15px; font-weight: 600; padding: 18px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-    .faq-q:hover { background: #F8FAFC; }
-    .faq-a { font-size: 14px; color: #334155; line-height: 1.75; padding: 0 20px 18px; display: none; }
+    .faq {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 10px;
+      background: var(--surface);
+    }
+    .faq label { display: block; cursor: pointer; }
     .faq input[type="checkbox"] { display: none; }
+    .faq-q {
+      font-size: 15px; font-weight: 600; padding: 18px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--text); transition: background 0.15s;
+    }
+    .faq label:hover .faq-q { background: var(--bg); }
+    .faq-a {
+      font-size: 14px; color: var(--text-mid); line-height: 1.8;
+      padding: 0 20px 18px; display: none;
+    }
+    .arrow { transition: transform 0.25s; font-size: 11px; color: var(--text-soft); flex-shrink: 0; margin-left: 16px; }
     .faq input:checked ~ .faq-a { display: block; }
     .faq input:checked ~ .faq-q .arrow { transform: rotate(180deg); }
-    .arrow { transition: transform 0.2s; font-size: 12px; color: #94A3B8; }
-
-    footer { border-top: 1px solid #E2E8F0; padding: 32px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    footer p { font-size: 13px; color: #94A3B8; }
-    footer nav { display: flex; gap: 24px; font-size: 13px; }
-    footer nav a { color: #94A3B8; }
-    footer nav a:hover { color: #1A56DB; text-decoration: none; }
+    .faq input:checked ~ .faq-q { color: var(--orange); }
 
     @media (max-width: 600px) {
-      .nav { padding: 16px 20px; }
-      h1 { font-size: 30px; }
+      .container { padding: 40px 24px 80px; }
       .contact-card { flex-direction: column; }
-      footer { flex-direction: column; text-align: center; padding: 24px 20px; }
     }
   </style>
 </head>
 <body>
-
   <nav class="nav">
-    <a href="/" class="nav-logo">BillCreate</a>
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8.5 15L16 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="nav-logo-text">Bill<span>Create</span></span>
+    </a>
     <div class="nav-links">
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="/support">Support</a>
+      <a href="../support/index.html">Support</a>
+      <a href="../privacy/index.html">Privacy</a>
+      <a href="../terms/index.html">Terms</a>
+      <a href="https://play.google.com/store/apps/details?id=com.billcreate.in" class="nav-cta">Download Free</a>
     </div>
   </nav>
 
   <div class="container">
+    <span class="badge" style="margin-bottom: 16px; display: inline-flex;">Help Centre</span>
     <h1>Support</h1>
-    <p class="lead">Need help with BillCreate? Check the FAQ below or email us directly.</p>
+    <p class="lead">Need help with BillCreate? Check the FAQ below or email us directly — we usually reply within 1–2 business days.</p>
 
     <div class="contact-card">
       <div>
-        <h2>Email support</h2>
+        <h2>Email us</h2>
         <p>We usually reply within 1–2 business days.</p>
       </div>
-      <a href="mailto:support@billcreate.in" class="contact-btn">support@billcreate.in</a>
+      <a href="mailto:support@billcreate.in" class="btn-primary" style="font-size: 14px; padding: 12px 24px;">support@billcreate.in</a>
     </div>
 
     <h2 class="section">Frequently asked questions</h2>
 
-    <div class="faq">
-      <label>
-        <input type="checkbox" />
-        <div class="faq-q">Do I need an account or internet to use BillCreate? <span class="arrow">▼</span></div>
-        <div class="faq-a">No. BillCreate works completely offline. All your bills and data are stored on your device. No sign-up, no login, no internet connection required.</div>
-      </label>
-    </div>
+    <div class="faq"><label><input type="checkbox" /><div class="faq-q">Do I need an account or internet to use BillCreate? <span class="arrow">▼</span></div><div class="faq-a">No. BillCreate works completely offline. All your bills and data are stored on your device. No sign-up, no login, no internet connection required.</div></label></div>
 
-    <div class="faq">
-      <label>
-        <input type="checkbox" />
-        <div class="faq-q">How do I add a UPI QR code to my bills? <span class="arrow">▼</span></div>
-        <div class="faq-a">Go to Settings and enter your UPI ID (e.g. yourname@upi). BillCreate will automatically generate a QR code pre-filled with the exact bill amount on every bill. Customers scan it with any UPI app — PhonePe, Google Pay, Paytm — to pay instantly.</div>
-      </label>
-    </div>
+    <div class="faq"><label><input type="checkbox" /><div class="faq-q">How do I add a UPI QR code to my bills? <span class="arrow">▼</span></div><div class="faq-a">Go to Settings and enter your UPI ID (e.g. yourname@upi). BillCreate will automatically generate a QR code pre-filled with the exact bill amount on every bill. Customers scan it with any UPI app — PhonePe, Google Pay, Paytm — to pay instantly.</div></label></div>
 
-    <div class="faq">
-      <label>
-        <input type="checkbox" />
-        <div class="faq-q">How do I share a bill on WhatsApp? <span class="arrow">▼</span></div>
-        <div class="faq-a">Open any bill and tap the green Share button. Your phone's share sheet will open — select WhatsApp (or any other app) to send the bill as an image.</div>
-      </label>
-    </div>
+    <div class="faq"><label><input type="checkbox" /><div class="faq-q">How do I share a bill on WhatsApp? <span class="arrow">▼</span></div><div class="faq-a">Open any bill and tap the Share button. Your phone's share sheet will open — select WhatsApp (or any other app) to send the bill as an image.</div></label></div>
 
-    <div class="faq">
-      <label>
-        <input type="checkbox" />
-        <div class="faq-q">How do I generate a PDF? <span class="arrow">▼</span></div>
-        <div class="faq-a">Open any bill and tap "Download PDF". The PDF will be generated on your device and you can save or share it from there.</div>
-      </label>
-    </div>
+    <div class="faq"><label><input type="checkbox" /><div class="faq-q">How do I generate a PDF? <span class="arrow">▼</span></div><div class="faq-a">Open any bill and tap "Download PDF". The PDF will be generated on your device and you can save or share it from there.</div></label></div>
 
-    <div class="faq">
-      <label>
-        <input type="checkbox" />
-        <div class="faq-q">Can I add GST to my bills? <span class="arrow">▼</span></div>
-        <div class="faq-a">Yes. When creating a bill, tap the GST toggle and enter your GST percentage. BillCreate will calculate the subtotal, GST amount, and grand total automatically and display the breakdown on the bill.</div>
-      </label>
-    </div>
+    <div class="faq"><label><input type="checkbox" /><div class="faq-q">Can I add GST to my bills? <span class="arrow">▼</span></div><div class="faq-a">Yes. When creating a bill, tap the GST toggle and enter your GST percentage. BillCreate will calculate the subtotal, GST amount, and grand total automatically and display the breakdown on the bill.</div></label></div>
 
-    <div class="faq">
-      <label>
-        <input type="checkbox" />
-        <div class="faq-q">How do I change the app language? <span class="arrow">▼</span></div>
-        <div class="faq-a">Go to Settings and tap your preferred language. BillCreate supports English, हिन्दी, मराठी, தமிழ், తెలుగు, and বাংলা.</div>
-      </label>
-    </div>
+    <div class="faq"><label><input type="checkbox" /><div class="faq-q">How do I change the app language? <span class="arrow">▼</span></div><div class="faq-a">Go to Settings and tap your preferred language. BillCreate supports English, हिन्दी, ગુજરાતી, मराठी, தமிழ், తెలుగు, and বাংলা.</div></label></div>
 
-    <div class="faq">
-      <label>
-        <input type="checkbox" />
-        <div class="faq-q">What happens if I delete the app? Will I lose my bills? <span class="arrow">▼</span></div>
-        <div class="faq-a">Yes — since BillCreate is local-first, all data is stored on your device. Deleting the app removes all bills and data. Before uninstalling, use Settings → Delete Account & Data to confirm, or share/save any important bills first.</div>
-      </label>
-    </div>
+    <div class="faq"><label><input type="checkbox" /><div class="faq-q">What happens if I delete the app? Will I lose my bills? <span class="arrow">▼</span></div><div class="faq-a">Yes — since BillCreate is local-first, all data is stored on your device. Deleting the app removes all bills and data. Before uninstalling, use Settings → Delete Account &amp; Data to confirm, or share/save any important bills first.</div></label></div>
 
-    <div class="faq">
-      <label>
-        <input type="checkbox" />
-        <div class="faq-q">How do I add a bill prefix like "INV-" to my bill numbers? <span class="arrow">▼</span></div>
-        <div class="faq-a">Go to Settings and enter a Bill Prefix (e.g. INV or BP). Your bills will then be numbered as INV-1001, INV-1002, etc.</div>
-      </label>
-    </div>
+    <div class="faq"><label><input type="checkbox" /><div class="faq-q">How do I add a bill prefix like "INV-" to my bill numbers? <span class="arrow">▼</span></div><div class="faq-a">Go to Settings and enter a Bill Prefix (e.g. INV or BP). Your bills will then be numbered as INV-1001, INV-1002, etc.</div></label></div>
 
-    <div class="faq">
-      <label>
-        <input type="checkbox" />
-        <div class="faq-q">How do I delete all my data? <span class="arrow">▼</span></div>
-        <div class="faq-a">Go to Settings → scroll to the bottom → tap "Delete Account & Data". This permanently removes all bills, customer records, and profile information from your device.</div>
-      </label>
-    </div>
+    <div class="faq"><label><input type="checkbox" /><div class="faq-q">How do I delete all my data? <span class="arrow">▼</span></div><div class="faq-a">Go to Settings → scroll to the bottom → tap "Delete Account &amp; Data". This permanently removes all bills, customer records, and profile information from your device.</div></label></div>
 
+    <div class="faq"><label><input type="checkbox" /><div class="faq-q">How do I mark a bill as paid? <span class="arrow">▼</span></div><div class="faq-a">Open the bill preview and tap the payment status badge (Unpaid / Paid / Partial). You can cycle through the statuses or tap to set a specific one. The home dashboard shows your total paid revenue for the month.</div></label></div>
   </div>
 
   <footer>
-    <p>© 2026 BillCreate. All rights reserved.</p>
-    <nav>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms of Service</a>
-      <a href="/support">Support</a>
-    </nav>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo-text">Bill<span>Create</span></div>
+        <div class="footer-copy">© 2026 BillCreate. All rights reserved.</div>
+      </div>
+      <nav class="footer-links">
+        <a href="../privacy/index.html">Privacy Policy</a>
+        <a href="../terms/index.html">Terms of Service</a>
+        <a href="../support/index.html">Support</a>
+        <a href="mailto:support@billcreate.in">support@billcreate.in</a>
+      </nav>
+    </div>
   </footer>
-
 </body>
 </html>

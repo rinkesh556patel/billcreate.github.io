@@ -5,72 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service — BillCreate</title>
   <meta name="description" content="BillCreate Terms of Service." />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../shared.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #0F172A; background: #fff; }
-    a { color: #1A56DB; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid #E2E8F0; }
-    .nav-logo { font-size: 22px; font-weight: 800; color: #1A56DB; letter-spacing: -0.5px; }
-    .nav-links { display: flex; gap: 32px; font-size: 14px; }
-    .nav-links a { color: #64748B; }
-    .nav-links a:hover { color: #1A56DB; text-decoration: none; }
-
-    .container { max-width: 720px; margin: 0 auto; padding: 60px 24px 80px; }
-    .meta { font-size: 13px; color: #94A3B8; margin-bottom: 8px; }
-    h1 { font-size: 40px; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
-    .lead { font-size: 17px; color: #64748B; line-height: 1.7; margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid #E2E8F0; }
-
-    h2 { font-size: 20px; font-weight: 700; margin-top: 40px; margin-bottom: 12px; }
-    p { font-size: 15px; color: #334155; line-height: 1.8; margin-bottom: 16px; }
+    .container { max-width: 720px; margin: 0 auto; padding: 64px 48px 96px; }
+    .meta { font-size: 13px; color: var(--text-soft); margin-bottom: 8px; font-weight: 500; }
+    h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 800; letter-spacing: -1.5px; margin-bottom: 16px; line-height: 1.05; }
+    .lead { font-size: 17px; color: var(--text-mid); line-height: 1.75; margin-bottom: 40px; padding-bottom: 36px; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 19px; font-weight: 700; margin-top: 44px; margin-bottom: 12px; color: var(--text); }
+    p { font-size: 15px; color: var(--text-mid); line-height: 1.8; margin-bottom: 14px; }
     ul { margin: 0 0 16px 20px; }
-    li { font-size: 15px; color: #334155; line-height: 1.8; margin-bottom: 6px; }
-    strong { color: #0F172A; }
-
-    .highlight { background: #FFFBEB; border-left: 4px solid #D97706; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 24px 0; }
+    li { font-size: 15px; color: var(--text-mid); line-height: 1.8; margin-bottom: 6px; }
+    strong { color: var(--text); }
+    .highlight { background: #FFFBEB; border-left: 3px solid #D97706; padding: 16px 22px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 24px 0; }
     .highlight p { margin: 0; color: #92400E; }
-
-    footer { border-top: 1px solid #E2E8F0; padding: 32px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    footer p { font-size: 13px; color: #94A3B8; }
-    footer nav { display: flex; gap: 24px; font-size: 13px; }
-    footer nav a { color: #94A3B8; }
-    footer nav a:hover { color: #1A56DB; text-decoration: none; }
-
-    @media (max-width: 600px) {
-      .nav { padding: 16px 20px; }
-      h1 { font-size: 30px; }
-      footer { flex-direction: column; text-align: center; padding: 24px 20px; }
-    }
+    @media (max-width: 600px) { .container { padding: 40px 24px 80px; } }
   </style>
 </head>
 <body>
-
   <nav class="nav">
-    <a href="/" class="nav-logo">BillCreate</a>
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8.5 15L16 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="nav-logo-text">Bill<span>Create</span></span>
+    </a>
     <div class="nav-links">
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="/support">Support</a>
+      <a href="../support/index.html">Support</a>
+      <a href="../privacy/index.html">Privacy</a>
+      <a href="../terms/index.html">Terms</a>
+      <a href="https://play.google.com/store/apps/details?id=com.billcreate.in" class="nav-cta">Download Free</a>
     </div>
   </nav>
 
   <div class="container">
     <p class="meta">Last updated: April 2026</p>
     <h1>Terms of Service</h1>
-    <p class="lead">
-      By downloading or using BillCreate, you agree to these terms. Please read them carefully before use.
-    </p>
+    <p class="lead">By downloading or using BillCreate, you agree to these terms. Please read them carefully before use.</p>
 
     <h2>1. Acceptance of terms</h2>
-    <p>
-      These Terms of Service ("Terms") govern your use of the BillCreate mobile application ("App"). By installing or using the App, you agree to be bound by these Terms. If you do not agree, do not use the App.
-    </p>
+    <p>These Terms of Service ("Terms") govern your use of the BillCreate mobile application ("App"). By installing or using the App, you agree to be bound by these Terms. If you do not agree, do not use the App.</p>
 
     <h2>2. What BillCreate provides</h2>
-    <p>
-      BillCreate is a tool for creating, storing, and sharing bills and invoices. The App runs entirely on your device. We do not process payments, hold funds, or act as a payment intermediary.
-    </p>
+    <p>BillCreate is a tool for creating, storing, and sharing bills and invoices. The App runs entirely on your device. We do not process payments, hold funds, or act as a payment intermediary.</p>
 
     <h2>3. Your responsibilities</h2>
     <ul>
@@ -86,49 +63,40 @@
     </div>
 
     <h2>5. No warranty</h2>
-    <p>
-      The App is provided <strong>"as is"</strong> without any warranty of any kind, express or implied. We do not guarantee that the App will be error-free, uninterrupted, or suitable for your specific use case.
-    </p>
+    <p>The App is provided <strong>"as is"</strong> without any warranty of any kind, express or implied. We do not guarantee that the App will be error-free, uninterrupted, or suitable for your specific use case.</p>
 
     <h2>6. Limitation of liability</h2>
-    <p>
-      To the fullest extent permitted by law, BillCreate and its developers shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of or inability to use the App, including but not limited to loss of data, loss of revenue, or business interruption.
-    </p>
+    <p>To the fullest extent permitted by law, BillCreate and its developers shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of or inability to use the App, including but not limited to loss of data, loss of revenue, or business interruption.</p>
 
     <h2>7. Data and privacy</h2>
-    <p>
-      Your use of the App is also governed by our <a href="/privacy">Privacy Policy</a>, which is incorporated into these Terms by reference.
-    </p>
+    <p>Your use of the App is also governed by our <a href="../privacy/index.html">Privacy Policy</a>, which is incorporated into these Terms by reference.</p>
 
     <h2>8. Modifications to the App or Terms</h2>
-    <p>
-      We reserve the right to modify, suspend, or discontinue the App at any time without notice. We may also update these Terms from time to time. Continued use of the App after changes are posted constitutes acceptance of the revised Terms.
-    </p>
+    <p>We reserve the right to modify, suspend, or discontinue the App at any time without notice. We may also update these Terms from time to time. Continued use of the App after changes are posted constitutes acceptance of the revised Terms.</p>
 
     <h2>9. Termination</h2>
-    <p>
-      You may stop using the App at any time by deleting it from your device. You can erase all stored data before uninstalling via <strong>Settings → Delete Account & Data</strong>.
-    </p>
+    <p>You may stop using the App at any time by deleting it from your device. You can erase all stored data before uninstalling via <strong>Settings → Delete Account &amp; Data</strong>.</p>
 
     <h2>10. Governing law</h2>
-    <p>
-      These Terms are governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts of India.
-    </p>
+    <p>These Terms are governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts of India.</p>
 
     <h2>11. Contact</h2>
-    <p>
-      Questions about these Terms? Email us at <a href="mailto:support@billcreate.in">support@billcreate.in</a>.
-    </p>
+    <p>Questions about these Terms? Email us at <a href="mailto:support@billcreate.in">support@billcreate.in</a>.</p>
   </div>
 
   <footer>
-    <p>© 2026 BillCreate. All rights reserved.</p>
-    <nav>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms of Service</a>
-      <a href="/support">Support</a>
-    </nav>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo-text">Bill<span>Create</span></div>
+        <div class="footer-copy">© 2026 BillCreate. All rights reserved.</div>
+      </div>
+      <nav class="footer-links">
+        <a href="../privacy/index.html">Privacy Policy</a>
+        <a href="../terms/index.html">Terms of Service</a>
+        <a href="../support/index.html">Support</a>
+        <a href="mailto:support@billcreate.in">support@billcreate.in</a>
+      </nav>
+    </div>
   </footer>
-
 </body>
 </html>

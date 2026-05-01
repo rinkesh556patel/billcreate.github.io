@@ -4,355 +4,589 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BillCreate — Bill & Invoice Maker for India</title>
-  <meta name="description" content="Fast bill and invoice generator for Indian small businesses. UPI QR, GST, 6 languages. Works offline. No account needed." />
+  <meta name="description" content="The fastest bill and invoice maker for Indian small businesses. UPI QR, GST, 6 languages. Works 100% offline. No account needed." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="shared.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --blue: #1A56DB;
-      --blue-dark: #1447b8;
-      --blue-light: #EFF6FF;
-      --ink: #0F172A;
-      --muted: #64748B;
-      --border: #E2E8F0;
-      --surface: #F8FAFC;
-    }
-
-    html { scroll-behavior: smooth; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* NAV */
-    .nav {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 40px;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; text-decoration: none; }
-    .nav-logo-icon {
-      width: 34px; height: 34px; border-radius: 8px;
-      background: var(--blue);
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 16px; font-weight: 900;
-    }
-    .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 500; align-items: center; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--blue); text-decoration: none; }
-    .nav-cta {
-      background: var(--blue); color: #fff !important;
-      padding: 8px 18px; border-radius: 8px; font-weight: 700; font-size: 14px;
-    }
-    .nav-cta:hover { background: var(--blue-dark) !important; }
-
-    /* HERO */
+    /* ─── HERO ─── */
     .hero {
-      text-align: center;
-      padding: 96px 24px 80px;
-      background: linear-gradient(180deg, #F0F7FF 0%, #fff 100%);
-      position: relative; overflow: hidden;
+      max-width: 1100px; margin: 0 auto;
+      padding: 80px 48px 60px;
+      display: grid; grid-template-columns: 1fr 460px; gap: 48px; align-items: center;
     }
-    .hero::before {
-      content: '';
-      position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
-      width: 700px; height: 700px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(26,86,219,0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #fff; border: 1px solid var(--border);
-      color: var(--muted); font-size: 13px; font-weight: 600;
-      padding: 6px 14px; border-radius: 20px; margin-bottom: 28px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-    }
+    .hero-eyebrow { margin-bottom: 20px; }
     .hero h1 {
-      font-size: 58px; font-weight: 900; line-height: 1.08; letter-spacing: -2px;
-      color: var(--ink); margin-bottom: 22px;
-      max-width: 700px; margin-left: auto; margin-right: auto;
+      font-size: clamp(40px, 5vw, 62px); font-weight: 800;
+      line-height: 1.05; letter-spacing: -2px;
+      color: var(--text); margin-bottom: 20px;
     }
-    .hero h1 .accent { color: var(--blue); }
-    .hero p {
-      font-size: 18px; color: var(--muted); line-height: 1.75;
-      margin-bottom: 40px; max-width: 480px; margin-left: auto; margin-right: auto;
+    .hero h1 em { font-style: normal; color: var(--orange); }
+    .hero-sub {
+      font-size: 18px; color: var(--text-mid); line-height: 1.7;
+      margin-bottom: 36px; max-width: 480px;
     }
-    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--blue); color: #fff;
-      font-size: 15px; font-weight: 700; padding: 14px 28px; border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(26,86,219,0.3);
-      transition: transform 0.15s, box-shadow 0.15s;
+    .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .hero-meta {
+      margin-top: 28px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
     }
-    .btn-primary:hover { background: var(--blue-dark); text-decoration: none; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,86,219,0.35); }
-    .btn-secondary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #fff; color: var(--ink);
-      font-size: 15px; font-weight: 600; padding: 14px 28px; border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    .hero-meta-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--text-soft); font-weight: 500;
     }
-    .btn-secondary:hover { background: var(--surface); text-decoration: none; }
-    .hero-note { margin-top: 20px; font-size: 13px; color: #94A3B8; }
+    .hero-meta-item svg { opacity: 0.7; }
 
-    /* TRUST BAR */
-    .trust-bar {
-      display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
-      padding: 28px 24px;
-      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      background: var(--surface);
+    /* Phone mockup */
+    .phone-wrap {
+      position: relative; display: flex; justify-content: center; align-items: flex-end;
     }
-    .trust-item { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); font-weight: 500; }
-    .trust-item strong { color: var(--ink); }
+    .phone {
+      width: 260px;
+      background: #1C1917;
+      border-radius: 44px;
+      padding: 14px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.18), 0 0 0 1.5px rgba(255,255,255,0.08) inset;
+      position: relative; z-index: 2;
+    }
+    .phone-screen {
+      background: #F7F6F3;
+      border-radius: 32px;
+      overflow: hidden;
+      aspect-ratio: 390/844;
+      position: relative;
+    }
+    .phone-screen img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top;
+      display: block;
+    }
+    .phone-notch {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 100px; height: 28px;
+      background: #1C1917; border-radius: 0 0 18px 18px; z-index: 3;
+    }
+    .phone-bg-blob {
+      position: absolute;
+      width: 320px; height: 320px;
+      background: var(--orange);
+      border-radius: 50%; opacity: 0.1;
+      bottom: -40px; right: -40px;
+      z-index: 1;
+    }
+    .phone-card {
+      position: absolute; left: -40px; top: 60px; z-index: 3;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 14px 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      display: flex; align-items: center; gap: 12px;
+      min-width: 170px;
+    }
+    .phone-card-dot {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--orange-light); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .phone-card-label { font-size: 11px; color: var(--text-soft); font-weight: 500; }
+    .phone-card-val { font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+    .phone-card2 {
+      left: auto; right: -44px; top: auto; bottom: 80px;
+    }
 
-    /* FEATURES */
-    .section { padding: 80px 24px; max-width: 1080px; margin: 0 auto; }
-    .section-label { font-size: 13px; font-weight: 700; color: var(--blue); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 12px; }
-    .section-title { font-size: 40px; font-weight: 800; letter-spacing: -1px; line-height: 1.15; margin-bottom: 16px; }
-    .section-sub { font-size: 17px; color: var(--muted); line-height: 1.7; max-width: 520px; margin-bottom: 56px; }
+    /* ─── SECTION HEADER ─── */
+    .section-header {
+      text-align: center; margin-bottom: 48px;
+    }
+    .section-header h2 {
+      font-size: clamp(28px, 3vw, 40px); font-weight: 800;
+      letter-spacing: -1px; margin-top: 12px; margin-bottom: 12px;
+    }
+    .section-header p {
+      font-size: 17px; color: var(--text-mid); max-width: 520px; margin: 0 auto;
+      line-height: 1.7;
+    }
 
+    /* ─── FEATURES ─── */
+    .features-section { padding: 80px 48px; max-width: 1100px; margin: 0 auto; }
     .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
     }
     .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 24px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 28px 24px;
       transition: box-shadow 0.2s, transform 0.2s;
     }
-    .feature-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
+    .feature-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.07); transform: translateY(-2px);
+    }
     .feature-icon {
-      width: 48px; height: 48px; border-radius: 12px;
-      background: var(--blue-light);
+      width: 44px; height: 44px; border-radius: var(--radius-md);
+      background: var(--orange-light);
       display: flex; align-items: center; justify-content: center;
-      font-size: 22px; margin-bottom: 16px;
+      margin-bottom: 16px;
     }
-    .feature-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
-    .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .feature-icon svg { width: 22px; height: 22px; color: var(--orange); }
+    .feature-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: var(--text-mid); line-height: 1.65; }
 
-    /* LANG STRIP */
-    .lang-strip {
-      background: var(--blue);
-      padding: 56px 24px;
-      text-align: center;
+    /* ─── WHO FOR ─── */
+    .who-section {
+      background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 80px 48px;
     }
-    .lang-strip h2 { font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 12px; letter-spacing: -0.5px; }
-    .lang-strip p { font-size: 16px; color: rgba(255,255,255,0.75); margin-bottom: 32px; }
-    .lang-pills { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .lang-pill {
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.25);
-      color: #fff; font-size: 15px; font-weight: 600;
-      padding: 8px 20px; border-radius: 100px;
-    }
-
-    /* WHO */
+    .who-inner { max-width: 1100px; margin: 0 auto; }
     .who-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px;
+      margin-top: 0;
     }
-    .who-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 20px 16px;
-      text-align: center;
+    .who-chip {
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 16px 20px; font-size: 14px; font-weight: 600; color: var(--text-mid);
+      display: flex; align-items: center; gap: 10px;
     }
-    .who-card .icon { font-size: 28px; margin-bottom: 10px; }
-    .who-card p { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .who-chip-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex-shrink: 0;
+    }
 
-    /* CTA SECTION */
-    .cta-wrap { padding: 0 24px 80px; }
-    .cta-section {
-      background: linear-gradient(135deg, #0F172A 0%, #1e3a8a 100%);
-      border-radius: 24px;
+    /* ─── PRIVACY PROMISE ─── */
+    .privacy-section { padding: 80px 48px; max-width: 1100px; margin: 0 auto; }
+    .privacy-inner {
+      background: var(--text); border-radius: 24px; padding: 56px 64px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+    }
+    .privacy-inner h2 {
+      font-size: clamp(26px, 2.5vw, 36px); font-weight: 800; letter-spacing: -1px;
+      color: #fff; margin-top: 12px; margin-bottom: 16px;
+    }
+    .privacy-inner p { font-size: 16px; color: #A8A29E; line-height: 1.7; margin-bottom: 24px; }
+    .privacy-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .privacy-list li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 15px; color: #D6D3D1; font-weight: 500;
+    }
+    .privacy-list-check {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(245,130,13,0.2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .privacy-list-check svg { width: 12px; height: 12px; color: var(--orange); }
+    .privacy-visual {
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .privacy-stat {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg); padding: 20px 24px;
+    }
+    .privacy-stat-num {
+      font-size: 32px; font-weight: 800; color: var(--orange); letter-spacing: -1px;
+    }
+    .privacy-stat-label { font-size: 13px; color: #A8A29E; margin-top: 2px; }
+
+    /* ─── LANGUAGES ─── */
+    .lang-section { padding: 40px 48px 80px; max-width: 1100px; margin: 0 auto; }
+    .lang-chips {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 0;
+    }
+    .lang-chip {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 99px; padding: 10px 22px;
+      font-size: 15px; font-weight: 600; color: var(--text-mid);
+      transition: border-color 0.15s, color 0.15s;
+      cursor: default;
+    }
+    .lang-chip:hover { border-color: var(--orange); color: var(--orange); }
+    .lang-chip.active { border-color: var(--orange); color: var(--orange); background: var(--orange-light); }
+
+    /* ─── CTA ─── */
+    .cta-section { padding: 40px 48px 80px; max-width: 900px; margin: 0 auto; text-align: center; }
+    .cta-box {
+      background: var(--orange); border-radius: 24px;
       padding: 64px 48px;
-      text-align: center;
-      max-width: 1080px;
-      margin: 0 auto;
     }
-    .cta-section h2 { font-size: 40px; font-weight: 800; color: #fff; letter-spacing: -1px; margin-bottom: 16px; }
-    .cta-section p { font-size: 17px; color: rgba(255,255,255,0.7); margin-bottom: 36px; }
-    .cta-section .btn-white {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #fff; color: var(--blue);
-      font-size: 15px; font-weight: 700; padding: 14px 28px; border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    .cta-box h2 {
+      font-size: clamp(28px, 3vw, 42px); font-weight: 800; letter-spacing: -1.2px;
+      color: #fff; margin-bottom: 12px;
     }
-    .cta-section .btn-white:hover { background: #f1f5f9; text-decoration: none; }
+    .cta-box p { font-size: 17px; color: rgba(255,255,255,0.85); margin-bottom: 36px; line-height: 1.6; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #fff; color: var(--orange);
+      font-size: 16px; font-weight: 800;
+      padding: 16px 36px; border-radius: var(--radius-lg);
+      text-decoration: none; transition: transform 0.1s;
+    }
+    .btn-white:hover { transform: translateY(-2px); text-decoration: none; }
 
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 40px;
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 16px;
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 48px 24px 40px; }
+      .phone-wrap { margin-top: 0; }
+      .phone { width: 220px; }
+      .phone-card { display: none; }
+      .phone-bg-blob { display: none; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .privacy-inner { grid-template-columns: 1fr; padding: 36px 28px; gap: 32px; }
+      .features-section, .who-section .who-inner, .privacy-section, .lang-section, .cta-section { padding-left: 24px; padding-right: 24px; }
+      .who-section { padding: 60px 24px; }
     }
-    footer p { font-size: 13px; color: #94A3B8; }
-    footer nav { display: flex; gap: 24px; font-size: 13px; }
-    footer nav a { color: #94A3B8; }
-    footer nav a:hover { color: var(--blue); text-decoration: none; }
-
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      .nav { padding: 14px 20px; }
-      .nav-cta { display: none; }
-      .hero h1 { font-size: 38px; letter-spacing: -1px; }
-      .features-grid { grid-template-columns: 1fr 1fr; }
-      .cta-section { padding: 48px 24px; }
-      .cta-section h2 { font-size: 30px; }
-    }
-    @media (max-width: 520px) {
-      .hero { padding: 72px 20px 60px; }
-      .hero h1 { font-size: 32px; }
+    @media (max-width: 600px) {
       .features-grid { grid-template-columns: 1fr; }
-      .trust-bar { gap: 20px; }
-      footer { flex-direction: column; text-align: center; padding: 24px 20px; }
+      .hero h1 { letter-spacing: -1px; }
+      .cta-box { padding: 40px 24px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- NAV -->
   <nav class="nav">
-    <a href="/" class="nav-logo">
-      <div class="nav-logo-icon">B</div>
-      BillCreate
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M4 10.5L8.5 15L16 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="nav-logo-text">Bill<span>Create</span></span>
     </a>
     <div class="nav-links">
-      <a href="/support">Support</a>
-      <a href="/privacy">Privacy</a>
-      <a href="https://play.google.com/store/apps/details?id=com.billcreate.in" class="nav-cta">Download App</a>
+      <a href="support/index.html">Support</a>
+      <a href="privacy/index.html">Privacy</a>
+      <a href="terms/index.html">Terms</a>
+      <a href="https://play.google.com/store/apps/details?id=com.billcreate.in" class="nav-cta">Download Free</a>
     </div>
   </nav>
 
+  <!-- HERO -->
   <section class="hero">
-    <div class="hero-badge">🇮🇳 Built for India</div>
-    <h1>Bills in seconds.<br/><span class="accent">Pay via UPI.</span></h1>
-    <p>The fastest bill and invoice maker for Indian small businesses, freelancers, and tradespeople. Works completely offline.</p>
-    <div class="hero-actions">
-      <a href="https://play.google.com/store/apps/details?id=com.billcreate.in" class="btn-primary">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.88c.37.21.8.21 1.16-.01l11.44-6.6-2.54-2.54-10.06 9.15zm-1.18-21.2v18.64c0 .52.28.97.73 1.23l10.7-10.7-10.7-10.7a1.38 1.38 0 0 0-.73 1.23v.3zm19.1 8.34-2.62-1.51-2.82 2.82 2.82 2.82 2.65-1.53a1.38 1.38 0 0 0 0-2.6zM4.34.13 15.78 6.73l-2.54 2.54L2.18.12c.37-.22.79-.21 1.16.01z"/></svg>
-        Get it on Google Play
-      </a>
-      <a href="/support" class="btn-secondary">Learn more</a>
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="badge">🇮🇳 Made for India</span>
+      </div>
+      <h1>Bills in seconds.<br/><em>Payments via UPI.</em></h1>
+      <p class="hero-sub">
+        The fastest bill and invoice maker for Indian small businesses, freelancers, and tradespeople. Works completely offline. No account needed.
+      </p>
+      <div class="hero-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.billcreate.in" class="btn-primary">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M3.18 1.5L11.41 10 3.18 18.5a1 1 0 01-.68-1.77l7.07-7.07H2.5V9.84h7.07L2.5 2.77A1 1 0 013.18 1.5zm13.14 6.33l-2.38-1.37-2.5 2.54 2.5 2.54 2.4-1.38a1.5 1.5 0 000-2.33z"/>
+          </svg>
+          Get on Google Play
+        </a>
+        <a href="#features" class="btn-secondary">See features</a>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <circle cx="7" cy="7" r="6" stroke="#A8A29E" stroke-width="1.5"/>
+            <path d="M4 7l2 2 4-4" stroke="#A8A29E" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          100% Free
+        </div>
+        <div class="hero-meta-item">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <circle cx="7" cy="7" r="6" stroke="#A8A29E" stroke-width="1.5"/>
+            <path d="M4 7l2 2 4-4" stroke="#A8A29E" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          No internet required
+        </div>
+        <div class="hero-meta-item">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <circle cx="7" cy="7" r="6" stroke="#A8A29E" stroke-width="1.5"/>
+            <path d="M4 7l2 2 4-4" stroke="#A8A29E" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          No sign-up
+        </div>
+      </div>
     </div>
-    <p class="hero-note">Free &nbsp;·&nbsp; No account required &nbsp;·&nbsp; Works offline</p>
+    <div class="phone-wrap">
+      <div class="phone-bg-blob"></div>
+      <!-- Floating card 1 -->
+      <div class="phone-card">
+        <div class="phone-card-dot">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 9l4 4 8-8" stroke="#F5820D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="phone-card-label">Bill sent via</div>
+          <div class="phone-card-val">WhatsApp ✓</div>
+        </div>
+      </div>
+      <!-- Phone -->
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <!-- Drawn app UI mockup inside phone -->
+          <div style="padding: 36px 0 0; background: #F7F6F3; height: 100%; display: flex; flex-direction: column;">
+            <!-- App header -->
+            <div style="background: #F5820D; padding: 16px 16px 20px; display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div style="width: 24px; height: 24px; background: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="#F5820D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <span style="font-size: 12px; font-weight: 800; color: #fff; letter-spacing: -0.2px;">Bill<span style="color: #FEF3E7;">Create</span></span>
+                </div>
+                <div style="display: flex; gap: 6px;">
+                  <div style="background: rgba(255,255,255,0.2); border-radius: 6px; padding: 3px 7px; font-size: 8px; color: #fff; font-weight: 600;">हिंदी</div>
+                  <div style="background: rgba(255,255,255,0.2); border-radius: 6px; padding: 3px 6px;">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="white" stroke-width="1.2"/><path d="M3 5h4M5 3v4" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top: 4px;">
+                <div style="font-size: 8px; color: rgba(255,255,255,0.75); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;">Total Revenue (Apr)</div>
+                <div style="font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -0.5px; line-height: 1.1;">₹48,500</div>
+              </div>
+            </div>
+            <!-- Tabs -->
+            <div style="background: #fff; margin: 10px 10px 0; border-radius: 10px; display: flex; padding: 3px; border: 1px solid #E7E5E4;">
+              <div style="flex: 1; text-align: center; padding: 6px; background: #FEF3E7; border-radius: 8px; font-size: 9px; font-weight: 700; color: #F5820D;">Bills</div>
+              <div style="flex: 1; text-align: center; padding: 6px; font-size: 9px; font-weight: 600; color: #A8A29E;">Estimates</div>
+            </div>
+            <!-- Search -->
+            <div style="margin: 8px 10px 0; background: #fff; border: 1px solid #E7E5E4; border-radius: 8px; padding: 7px 10px; display: flex; align-items: center; gap: 6px;">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="4.5" cy="4.5" r="3.5" stroke="#A8A29E" stroke-width="1.2"/><path d="M7.5 7.5l1.5 1.5" stroke="#A8A29E" stroke-width="1.2" stroke-linecap="round"/></svg>
+              <span style="font-size: 8.5px; color: #A8A29E;">Search customer or bill number</span>
+            </div>
+            <!-- Bill list items -->
+            <div style="margin: 8px 10px 0; display: flex; flex-direction: column; gap: 6px; flex: 1;">
+              <div style="background: #fff; border: 1px solid #E7E5E4; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <div style="font-size: 9.5px; font-weight: 700; color: #1C1917;">Ramesh Electricals</div>
+                  <div style="font-size: 8px; color: #A8A29E; margin-top: 1px;">Bill #1023 · 28 Apr</div>
+                </div>
+                <div style="text-align: right;">
+                  <div style="font-size: 10px; font-weight: 800; color: #1C1917;">₹3,200</div>
+                  <div style="font-size: 7.5px; color: #16A34A; font-weight: 600; margin-top: 1px;">Paid</div>
+                </div>
+              </div>
+              <div style="background: #fff; border: 1px solid #E7E5E4; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <div style="font-size: 9.5px; font-weight: 700; color: #1C1917;">Sunita Tailors</div>
+                  <div style="font-size: 8px; color: #A8A29E; margin-top: 1px;">Bill #1022 · 27 Apr</div>
+                </div>
+                <div style="text-align: right;">
+                  <div style="font-size: 10px; font-weight: 800; color: #1C1917;">₹850</div>
+                  <div style="font-size: 7.5px; color: #D97706; font-weight: 600; margin-top: 1px;">Unpaid</div>
+                </div>
+              </div>
+              <div style="background: #fff; border: 1px solid #E7E5E4; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <div style="font-size: 9.5px; font-weight: 700; color: #1C1917;">Mohan Plumbing</div>
+                  <div style="font-size: 8px; color: #A8A29E; margin-top: 1px;">Bill #1021 · 26 Apr</div>
+                </div>
+                <div style="text-align: right;">
+                  <div style="font-size: 10px; font-weight: 800; color: #1C1917;">₹1,400</div>
+                  <div style="font-size: 7.5px; color: #16A34A; font-weight: 600; margin-top: 1px;">Paid</div>
+                </div>
+              </div>
+            </div>
+            <!-- FAB -->
+            <div style="display: flex; justify-content: flex-end; padding: 10px 14px 16px;">
+              <div style="width: 36px; height: 36px; background: #F5820D; border-radius: 11px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(245,130,13,0.4);">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Floating card 2 -->
+      <div class="phone-card phone-card2">
+        <div class="phone-card-dot">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="3" y="3" width="5" height="5" rx="1" fill="#F5820D"/>
+            <rect x="10" y="3" width="5" height="5" rx="1" fill="#F5820D" opacity="0.6"/>
+            <rect x="3" y="10" width="5" height="5" rx="1" fill="#F5820D" opacity="0.6"/>
+            <rect x="10" y="10" width="5" height="5" rx="1" fill="#F5820D"/>
+          </svg>
+        </div>
+        <div>
+          <div class="phone-card-label">UPI QR</div>
+          <div class="phone-card-val">Auto-generated</div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <div class="trust-bar">
-    <div class="trust-item">⚡ <strong>Create bills</strong> in under 30 seconds</div>
-    <div class="trust-item">📲 <strong>UPI QR</strong> on every bill</div>
-    <div class="trust-item">🔒 <strong>100% offline</strong> — data stays on device</div>
-    <div class="trust-item">🌐 <strong>6 languages</strong> supported</div>
-  </div>
-
-  <div class="section">
-    <div class="section-label">Features</div>
-    <h2 class="section-title">Everything you need to<br/>run your business</h2>
-    <p class="section-sub">No complex setup. No subscription. Just open the app, fill in the details, and share.</p>
-
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="section-header">
+      <span class="badge">Features</span>
+      <h2>Everything a small business needs</h2>
+      <p>No complexity, no subscriptions, no logins — just fast, professional billing.</p>
+    </div>
     <div class="features-grid">
       <div class="feature-card">
-        <div class="feature-icon">⚡</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/>
+          </svg>
+        </div>
         <h3>Create bills in seconds</h3>
-        <p>Add items, quantities, and rates. GST, labour charges, and totals are calculated automatically.</p>
+        <p>Add items, quantities, and rates. GST and labour charges calculated automatically. Every bill gets a sequential number.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📲</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="18" height="11" rx="2"/><path d="M7 17h8M11 14v3"/>
+          </svg>
+        </div>
         <h3>UPI QR on every bill</h3>
-        <p>Enter your UPI ID once. Every bill gets a QR pre-filled with the exact amount — works with PhonePe, GPay, Paytm.</p>
+        <p>Auto-generated QR code pre-filled with the exact amount. Customers scan and pay instantly via PhonePe, GPay, or Paytm.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">💬</div>
-        <h3>Share on WhatsApp instantly</h3>
-        <p>Tap Share to send a professional bill image or PDF directly to your customer in one tap.</p>
+        <div class="feature-icon">
+          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+        </div>
+        <h3>Share on WhatsApp</h3>
+        <p>Send a professional bill image or PDF directly to your customer in one tap via WhatsApp, SMS, or email.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🧾</div>
-        <h3>GST & labour charges</h3>
-        <p>Toggle GST on any bill, set the percentage. Add labour separately. Clean breakdown on every bill and PDF.</p>
+        <div class="feature-icon">
+          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/>
+          </svg>
+        </div>
+        <h3>6 Indian languages</h3>
+        <p>English, हिन्दी, ગુજરાતી, मराठी, தமிழ், తెలుగు, বাংলা. Switch language from Settings at any time.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📄</div>
-        <h3>Professional PDFs</h3>
-        <p>Generate a clean PDF with one tap. Includes your logo, itemised list, totals, and UPI QR.</p>
+        <div class="feature-icon">
+          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+        </div>
+        <h3>100% offline & private</h3>
+        <p>All data stays on your device. No account, no cloud sync, no trackers. Your business data is yours alone.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">✅</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
         <h3>Track payments</h3>
-        <p>Mark bills as Paid, Partially Paid, or Unpaid. See outstanding amounts at a glance on your dashboard.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🎨</div>
-        <h3>Your logo on every bill</h3>
-        <p>Pick from 10 colour options in circle or rounded-square. Customised with your business initial.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📝</div>
-        <h3>Draft bills</h3>
-        <p>Save any bill as Draft before finalising. Edit anytime. Only finalised bills get a bill number.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔒</div>
-        <h3>100% private & offline</h3>
-        <p>No sign-up. No cloud. Your bills, customer names, and UPI ID never leave your device unless you share them.</p>
+        <p>Mark bills as Paid, Partially Paid, or Unpaid. See total revenue and outstanding amounts at a glance.</p>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="lang-strip">
-    <h2>Works in 6 Indian languages</h2>
-    <p>Switch language from Settings at any time — your bills look great in all of them.</p>
-    <div class="lang-pills">
-      <span class="lang-pill">English</span>
-      <span class="lang-pill">हिन्दी</span>
-      <span class="lang-pill">मराठी</span>
-      <span class="lang-pill">தமிழ்</span>
-      <span class="lang-pill">తెలుగు</span>
-      <span class="lang-pill">বাংলা</span>
+  <!-- WHO IS IT FOR -->
+  <section class="who-section">
+    <div class="who-inner">
+      <div class="section-header" style="text-align:left; margin-bottom:32px;">
+        <span class="badge">Built for India</span>
+        <h2>Who uses BillCreate?</h2>
+        <p>Anyone who needs to send a bill fast — from tradespeople to shopkeepers.</p>
+      </div>
+      <div class="who-grid">
+        <div class="who-chip"><div class="who-chip-dot"></div>Electricians</div>
+        <div class="who-chip"><div class="who-chip-dot"></div>Plumbers</div>
+        <div class="who-chip"><div class="who-chip-dot"></div>Carpenters</div>
+        <div class="who-chip"><div class="who-chip-dot"></div>Painters</div>
+        <div class="who-chip"><div class="who-chip-dot"></div>Shops & Retail</div>
+        <div class="who-chip"><div class="who-chip-dot"></div>Freelancers</div>
+        <div class="who-chip"><div class="who-chip-dot"></div>Tutors & Coaches</div>
+        <div class="who-chip"><div class="who-chip-dot"></div>Tailors & Salons</div>
+        <div class="who-chip"><div class="who-chip-dot"></div>Tiffin Services</div>
+        <div class="who-chip"><div class="who-chip-dot"></div>Cleaning Services</div>
+        <div class="who-chip"><div class="who-chip-dot"></div>Consultants</div>
+        <div class="who-chip"><div class="who-chip-dot"></div>Any small business</div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="section">
-    <div class="section-label">Who is it for?</div>
-    <h2 class="section-title">If you do work, you need BillCreate</h2>
-    <p class="section-sub" style="margin-bottom: 40px;">Any trade, any business, any size. If you send bills to customers, BillCreate is for you.</p>
-    <div class="who-grid">
-      <div class="who-card"><div class="icon">🔌</div><p>Electricians</p></div>
-      <div class="who-card"><div class="icon">🔧</div><p>Plumbers</p></div>
-      <div class="who-card"><div class="icon">🪚</div><p>Carpenters</p></div>
-      <div class="who-card"><div class="icon">🎨</div><p>Painters</p></div>
-      <div class="who-card"><div class="icon">🛒</div><p>Shops & Retail</p></div>
-      <div class="who-card"><div class="icon">💻</div><p>Freelancers</p></div>
-      <div class="who-card"><div class="icon">📚</div><p>Tutors</p></div>
-      <div class="who-card"><div class="icon">✂️</div><p>Salons & Tailors</p></div>
+  <!-- PRIVACY PROMISE -->
+  <section class="privacy-section">
+    <div class="privacy-inner">
+      <div>
+        <span class="badge badge-green">Privacy First</span>
+        <h2>Your data never leaves your phone</h2>
+        <p>BillCreate is built local-first. There are no servers storing your customer names, bill amounts, or UPI details.</p>
+        <ul class="privacy-list">
+          <li><div class="privacy-list-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg></div>No account or email required</li>
+          <li><div class="privacy-list-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg></div>No analytics or tracking SDKs</li>
+          <li><div class="privacy-list-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg></div>Phone & UPI stored in encrypted keychain</li>
+          <li><div class="privacy-list-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg></div>Delete all data instantly from Settings</li>
+        </ul>
+        <div style="margin-top: 28px;">
+          <a href="privacy/index.html" class="btn-secondary" style="color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);">Read Privacy Policy →</a>
+        </div>
+      </div>
+      <div class="privacy-visual">
+        <div class="privacy-stat">
+          <div class="privacy-stat-num">0</div>
+          <div class="privacy-stat-label">Servers storing your data</div>
+        </div>
+        <div class="privacy-stat">
+          <div class="privacy-stat-num">0</div>
+          <div class="privacy-stat-label">Third-party trackers or analytics</div>
+        </div>
+        <div class="privacy-stat">
+          <div class="privacy-stat-num">100%</div>
+          <div class="privacy-stat-label">Offline — works without internet</div>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="cta-wrap">
-    <div class="cta-section">
-      <h2>Start sending bills today</h2>
-      <p>Free to download. No account. No internet needed. Just open and go.</p>
+  <!-- LANGUAGES -->
+  <section class="lang-section">
+    <div class="section-header">
+      <span class="badge">Languages</span>
+      <h2>Speaks your language</h2>
+      <p>Switch the entire app to your preferred language in one tap from Settings.</p>
+    </div>
+    <div class="lang-chips">
+      <div class="lang-chip active">English</div>
+      <div class="lang-chip">हिन्दी</div>
+      <div class="lang-chip">ગુજરાતી</div>
+      <div class="lang-chip">मराठी</div>
+      <div class="lang-chip">தமிழ்</div>
+      <div class="lang-chip">తెలుగు</div>
+      <div class="lang-chip">বাংলা</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-box">
+      <h2>Start billing in 60 seconds</h2>
+      <p>Free forever. No account needed. Works offline.</p>
       <a href="https://play.google.com/store/apps/details?id=com.billcreate.in" class="btn-white">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.88c.37.21.8.21 1.16-.01l11.44-6.6-2.54-2.54-10.06 9.15zm-1.18-21.2v18.64c0 .52.28.97.73 1.23l10.7-10.7-10.7-10.7a1.38 1.38 0 0 0-.73 1.23v.3zm19.1 8.34-2.62-1.51-2.82 2.82 2.82 2.82 2.65-1.53a1.38 1.38 0 0 0 0-2.6zM4.34.13 15.78 6.73l-2.54 2.54L2.18.12c.37-.22.79-.21 1.16.01z"/></svg>
-        Download Free on Google Play
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M3.18 1.5L11.41 10 3.18 18.5a1 1 0 01-.68-1.77l7.07-7.07H2.5V9.84h7.07L2.5 2.77A1 1 0 013.18 1.5zm13.14 6.33l-2.38-1.37-2.5 2.54 2.5 2.54 2.4-1.38a1.5 1.5 0 000-2.33z"/>
+        </svg>
+        Download on Google Play
       </a>
     </div>
-  </div>
+  </section>
 
+  <!-- FOOTER -->
   <footer>
-    <p>© 2026 BillCreate &nbsp;·&nbsp; <a href="mailto:support@billcreate.in" style="color:#94A3B8;">support@billcreate.in</a></p>
-    <nav>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms of Service</a>
-      <a href="/support">Support</a>
-    </nav>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo-text">Bill<span>Create</span></div>
+        <div class="footer-copy">© 2026 BillCreate. All rights reserved.</div>
+      </div>
+      <nav class="footer-links">
+        <a href="privacy/index.html">Privacy Policy</a>
+        <a href="terms/index.html">Terms of Service</a>
+        <a href="support/index.html">Support</a>
+        <a href="mailto:support@billcreate.in">support@billcreate.in</a>
+      </nav>
+    </div>
   </footer>
 
+  <script>
+    // Language chip interactivity
+    document.querySelectorAll('.lang-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.lang-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>

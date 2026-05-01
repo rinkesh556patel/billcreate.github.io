@@ -4,68 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — BillCreate</title>
-  <meta name="description" content="BillCreate Privacy Policy — how your data is stored and protected." />
+  <meta name="description" content="BillCreate Privacy Policy — how your data is stored and protected. No servers, no tracking, 100% offline." />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../shared.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #0F172A; background: #fff; }
-    a { color: #1A56DB; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid #E2E8F0; }
-    .nav-logo { font-size: 22px; font-weight: 800; color: #1A56DB; letter-spacing: -0.5px; }
-    .nav-links { display: flex; gap: 32px; font-size: 14px; }
-    .nav-links a { color: #64748B; }
-    .nav-links a:hover { color: #1A56DB; text-decoration: none; }
-
-    .container { max-width: 720px; margin: 0 auto; padding: 60px 24px 80px; }
-    .meta { font-size: 13px; color: #94A3B8; margin-bottom: 8px; }
-    h1 { font-size: 40px; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
-    .lead { font-size: 17px; color: #64748B; line-height: 1.7; margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid #E2E8F0; }
-
-    .badge { display: inline-flex; align-items: center; gap: 8px; background: #F0FDF4; border: 1px solid #BBF7D0; color: #16A34A; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 10px; margin-bottom: 48px; }
-
-    h2 { font-size: 20px; font-weight: 700; margin-top: 40px; margin-bottom: 12px; }
-    p { font-size: 15px; color: #334155; line-height: 1.8; margin-bottom: 16px; }
+    .container { max-width: 720px; margin: 0 auto; padding: 64px 48px 96px; }
+    .meta { font-size: 13px; color: var(--text-soft); margin-bottom: 8px; font-weight: 500; }
+    h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 800; letter-spacing: -1.5px; margin-bottom: 16px; line-height: 1.05; }
+    .lead { font-size: 17px; color: var(--text-mid); line-height: 1.75; margin-bottom: 40px; padding-bottom: 36px; border-bottom: 1px solid var(--border); }
+    .privacy-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--green-light); border: 1px solid #86EFAC; color: var(--green); font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 10px; margin-bottom: 48px; }
+    h2 { font-size: 19px; font-weight: 700; margin-top: 44px; margin-bottom: 12px; color: var(--text); }
+    p { font-size: 15px; color: var(--text-mid); line-height: 1.8; margin-bottom: 14px; }
     ul { margin: 0 0 16px 20px; }
-    li { font-size: 15px; color: #334155; line-height: 1.8; margin-bottom: 6px; }
-    strong { color: #0F172A; }
-
-    .highlight { background: #F8FAFC; border-left: 4px solid #1A56DB; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 24px 0; }
-    .highlight p { margin: 0; }
-
-    footer { border-top: 1px solid #E2E8F0; padding: 32px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    footer p { font-size: 13px; color: #94A3B8; }
-    footer nav { display: flex; gap: 24px; font-size: 13px; }
-    footer nav a { color: #94A3B8; }
-    footer nav a:hover { color: #1A56DB; text-decoration: none; }
-
-    @media (max-width: 600px) {
-      .nav { padding: 16px 20px; }
-      h1 { font-size: 30px; }
-      footer { flex-direction: column; text-align: center; padding: 24px 20px; }
-    }
+    li { font-size: 15px; color: var(--text-mid); line-height: 1.8; margin-bottom: 6px; }
+    strong { color: var(--text); }
+    .highlight { background: var(--surface); border-left: 3px solid var(--orange); padding: 16px 22px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 24px 0; }
+    .highlight p { margin: 0; color: var(--text-mid); }
+    @media (max-width: 600px) { .container { padding: 40px 24px 80px; } }
   </style>
 </head>
 <body>
-
   <nav class="nav">
-    <a href="/" class="nav-logo">BillCreate</a>
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8.5 15L16 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="nav-logo-text">Bill<span>Create</span></span>
+    </a>
     <div class="nav-links">
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="/support">Support</a>
+      <a href="../support/index.html">Support</a>
+      <a href="../privacy/index.html">Privacy</a>
+      <a href="../terms/index.html">Terms</a>
+      <a href="https://play.google.com/store/apps/details?id=com.billcreate.in" class="nav-cta">Download Free</a>
     </div>
   </nav>
 
   <div class="container">
     <p class="meta">Last updated: April 2026</p>
     <h1>Privacy Policy</h1>
-    <p class="lead">
-      BillCreate is built on a simple principle: your business data belongs to you. This policy explains what we collect, how we store it, and what we never do.
-    </p>
+    <p class="lead">BillCreate is built on a simple principle: your business data belongs to you. This policy explains what we collect, how we store it, and what we never do.</p>
 
-    <div class="badge">
-      ✓ &nbsp;No account required &nbsp;·&nbsp; No cloud storage &nbsp;·&nbsp; No tracking
+    <div class="privacy-badge">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      No account required &nbsp;·&nbsp; No cloud storage &nbsp;·&nbsp; No tracking
     </div>
 
     <h2>1. What data BillCreate stores</h2>
@@ -75,7 +56,6 @@
       <li>Bills, customer names, item names, quantities, and rates</li>
       <li>Default language, unit preferences, and display settings</li>
     </ul>
-
     <div class="highlight">
       <p><strong>Sensitive data (phone number and UPI ID)</strong> is stored using your device's secure encrypted keychain (Android Keystore / iOS Secure Enclave). These values are never written to plain storage and are never transmitted anywhere.</p>
     </div>
@@ -90,49 +70,41 @@
     </ul>
 
     <h2>3. Camera and photo library</h2>
-    <p>
-      BillCreate requests access to your photo library only if you choose to upload a custom UPI QR code image in Settings. The image is copied to the app's private storage on your device. It is never uploaded anywhere.
-    </p>
-    <p>Camera access may be requested on some devices for the same purpose. We do not scan or process any other images from your library or camera.
-    </p>
+    <p>BillCreate requests access to your photo library only if you choose to upload a custom UPI QR code image in Settings. The image is copied to the app's private storage on your device and is never uploaded anywhere.</p>
+    <p>Camera access may be requested on some devices for the same purpose. We do not scan or process any other images from your library or camera.</p>
 
     <h2>4. Sharing bills</h2>
-    <p>
-      When you tap <strong>Share</strong> on a bill, BillCreate generates an image or PDF on your device and opens your phone's standard share sheet. You choose which app to send it to (WhatsApp, SMS, email, etc.). BillCreate has no involvement in or knowledge of that transmission.
-    </p>
+    <p>When you tap <strong>Share</strong> on a bill, BillCreate generates an image or PDF on your device and opens your phone's standard share sheet. You choose which app to send it to (WhatsApp, SMS, email, etc.). BillCreate has no involvement in or knowledge of that transmission.</p>
 
     <h2>5. Optional cloud backup</h2>
-    <p>
-      BillCreate includes an optional backup feature that can sync your data to a private Supabase database if you choose to configure it. This feature is <strong>off by default</strong> and requires you to supply your own database credentials. If you do not configure it, no data ever leaves your device.
-    </p>
+    <p>BillCreate includes an optional backup feature that can sync your data to a private database if you choose to configure it. This feature is <strong>off by default</strong> and requires you to supply your own credentials. If you do not configure it, no data ever leaves your device.</p>
 
     <h2>6. Your right to delete</h2>
-    <p>
-      You can permanently delete all your data at any time: go to <strong>Settings → Delete Account & Data</strong>. This removes all bills, customer records, and profile information from your device immediately and irreversibly.
-    </p>
+    <p>You can permanently delete all your data at any time: go to <strong>Settings → Delete Account &amp; Data</strong>. This removes all bills, customer records, and profile information from your device immediately and irreversibly.</p>
 
     <h2>7. Children</h2>
     <p>BillCreate is not directed at children under 13. We do not knowingly collect any information from children.</p>
 
     <h2>8. Changes to this policy</h2>
-    <p>
-      We may update this policy as the app evolves. The "last updated" date at the top of this page will reflect any changes. Continued use of the app after changes are posted constitutes acceptance.
-    </p>
+    <p>We may update this policy as the app evolves. The "last updated" date at the top of this page will reflect any changes. Continued use of the app after changes are posted constitutes acceptance.</p>
 
     <h2>9. Contact</h2>
-    <p>
-      Questions about this policy? Email us at <a href="mailto:support@billcreate.in">support@billcreate.in</a>.
-    </p>
+    <p>Questions about this policy? Email us at <a href="mailto:support@billcreate.in">support@billcreate.in</a>.</p>
   </div>
 
   <footer>
-    <p>© 2026 BillCreate. All rights reserved.</p>
-    <nav>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms of Service</a>
-      <a href="/support">Support</a>
-    </nav>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo-text">Bill<span>Create</span></div>
+        <div class="footer-copy">© 2026 BillCreate. All rights reserved.</div>
+      </div>
+      <nav class="footer-links">
+        <a href="../privacy/index.html">Privacy Policy</a>
+        <a href="../terms/index.html">Terms of Service</a>
+        <a href="../support/index.html">Support</a>
+        <a href="mailto:support@billcreate.in">support@billcreate.in</a>
+      </nav>
+    </div>
   </footer>
-
 </body>
 </html>
